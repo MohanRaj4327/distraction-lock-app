@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Study Lock</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="popup-body">
+  <div class="header">
+    <div>
+      <div class="title">Study Lock</div>
+      <div class="subtitle">Instagram &amp; YouTube Blocker</div>
+    </div>
+    <span id="statusPill" class="pill pill-ready">READY</span>
+  </div>
+
+  <!-- Setup View (Unlocked) -->
+  <div id="setupCard" class="card">
+    <div class="section-label">Set Study Lock Timing</div>
+
+    <div class="timing-box">
+      <div id="durationDisplay" class="duration-big">1 Hour</div>
+      <div id="unlockPreview" class="unlock-preview">Will stay locked until --:--</div>
+      <div class="stepper-row">
+        <button id="stepMinus5" class="stepper-btn" type="button">-5m</button>
+        <button id="stepMinus1" class="stepper-btn" type="button">-1m</button>
+        <button id="stepPlus1" class="stepper-btn" type="button">+1m</button>
+        <button id="stepPlus5" class="stepper-btn" type="button">+5m</button>
+      </div>
+    </div>
+
+    <div class="preset-grid">
+      <button class="preset-btn" data-minutes="15" type="button">15m</button>
+      <button class="preset-btn" data-minutes="30" type="button">30m</button>
+      <button class="preset-btn active" data-minutes="60" type="button">1 Hr</button>
+      <button class="preset-btn" data-minutes="120" type="button">2 Hr</button>
+    </div>
+
+    <button id="startBtn" class="primary-btn" type="button">Turn On Study Mode (1 Hour)</button>
+
+    <div id="confirmBox" class="confirm-box hidden">
+      <div id="confirmText" class="confirm-text"></div>
+      <div class="confirm-actions">
+        <button id="cancelConfirmBtn" class="secondary-btn" type="button">Cancel</button>
+        <button id="confirmLockBtn" class="primary-btn" style="flex:1;padding:9px;" type="button">Lock Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Lock View (No Unlock Button) -->
+  <div id="activeCard" class="card card-locked hidden">
+    <div class="section-label" style="text-align:center;color:#F59E0B;letter-spacing:0.08em;font-size:12px;">
+      STUDY MODE LOCKED
+    </div>
+
+    <div class="lock-ring-wrap">
+      <svg class="lock-ring-svg" width="170" height="170" viewBox="0 0 170 170">
+        <circle cx="85" cy="85" r="74" fill="none" stroke="#1E293B" stroke-width="11" />
+        <circle
+          id="progressCircle"
+          cx="85"
+          cy="85"
+          r="74"
+          fill="none"
+          stroke="#38BDF8"
+          stroke-width="11"
+          stroke-linecap="round"
+          stroke-dasharray="464.96"
+          stroke-dashoffset="0"
+        />
+      </svg>
+      <div class="lock-ring-center">
+        <div class="time-left-label">TIME LEFT</div>
+        <div id="countdownDisplay" class="countdown-text">01:00:00</div>
+      </div>
+    </div>
+
+    <div class="details-box">
+      <div class="detail-row"><span>Timer Set</span><span id="detailDuration">1 Hour</span></div>
+      <div class="detail-row"><span>Started At</span><span id="detailStart">--:--</span></div>
+      <div class="detail-row"><span>Unlocks At</span><span id="detailEnd">--:--</span></div>
+    </div>
+
+    <div class="strict-banner">
+      Strict Lock Active: Cannot be unlocked or canceled until the timer finishes.
+    </div>
+  </div>
+
+  <!-- Targets Card -->
+  <div class="card">
+    <div class="section-label" style="margin-bottom:10px;">Locked Sites</div>
+    <div class="targets-list">
+      <div class="target-row">
+        <div class="target-left">
+          <span class="dot dot-ig"></span>
+          <div>
+            <div class="target-name">Instagram</div>
+            <div class="target-domain">instagram.com</div>
+          </div>
+        </div>
+        <span id="igStatus" class="target-status">READY</span>
+      </div>
+      <div class="target-row">
+        <div class="target-left">
+          <span class="dot dot-yt"></span>
+          <div>
+            <div class="target-name">YouTube</div>
+            <div class="target-domain">youtube.com &amp; youtu.be</div>
+          </div>
+        </div>
+        <span id="ytStatus" class="target-status">READY</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

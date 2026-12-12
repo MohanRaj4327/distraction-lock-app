@@ -1,0 +1,17 @@
+# Gradle / Android Studio
+.gradle/
+.kotlin/
+android-app/.gradle/
+android-app/.kotlin/
+android-app/local.properties
+android-app/build/
+android-app/app/build/
+android-app/**/build/
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node / Extension
+node_modules/
+*.log

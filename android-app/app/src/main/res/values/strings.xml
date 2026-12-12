@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Study Lock</string>
+    <string name="accessibility_service_label">Study Lock</string>
+    <string name="accessibility_service_description">Detects when Instagram or YouTube opens during Study Mode and locks them immediately until your timer ends.</string>
+</resources>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Study Mode Active — Locked</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="blocked-body">
+  <div class="blocked-container">
+    <div class="blocked-badge">STUDY MODE ACTIVE</div>
+    <h1 id="blockedTitle" class="blocked-title">Site is Locked</h1>
+    <p class="blocked-sub">
+      Study Mode is active on your laptop. Stay focused until the timer finishes.
+    </p>
+
+    <div class="blocked-timer-card">
+      <div class="time-left-label">TIME REMAINING</div>
+      <div id="blockedCountdown" class="blocked-countdown">01:00:00</div>
+      <div id="unlockAtText" class="unlock-preview">Unlocks at --:--</div>
+      <div class="strict-banner">Cannot be unlocked early</div>
+    </div>
+
+    <button id="closeTabBtn" class="primary-btn" type="button">Close This Tab</button>
+  </div>
+
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>
